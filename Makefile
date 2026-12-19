@@ -25,7 +25,8 @@ $(TARGET): $(SRC) build/$(WM)-client-protocol.h build/$(WM)-client-protocol.o
 	$(CXX) $(CXXFLAGS) -Ibuild $(SRC) build/$(WM)-client-protocol.o -o $(TARGET) $(shell pkg-config  --cflags --libs wayland-client)
 
 run: $(TARGET)
-	./$(TARGET)
+	river -c ./$(TARGET)
+
 
 clean:
 	rm -rf build
@@ -34,7 +35,7 @@ rebuild: clean all
 
 help:
 	@echo "make         - build krasts"
-	@echo "make run     - build and run"
+	@echo "make run     - build and run inside River"
 	@echo "make clean   - delete build/"
 	@echo "make rebuild - delete build/ and build"
 	@echo "make help    - prints this message"
