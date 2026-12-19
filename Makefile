@@ -3,12 +3,26 @@ CXXFLAGS = -std=c++20 -Wall -Wextra -g
 TARGET = build/krasts
 SRC = src/main.cpp
 
+WM = river-window-management-v1
+
 .PHONY: all run clean rebuild help
 all: $(TARGET)
 
-$(TARGET): $(SRC)
+build/$(WM)-client-protocol.h: protocols/$(WM).xml
 	mkdir -p build
-	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
+	wayland-scanner client-header $< $@
+
+build/$(WM)-client-protocol.c: protocols/$(WM).xml
+	mkdir -p build
+	wayland-scanner private-code $< $@
+
+build/$(WM)-client-protocol.o: build/$(WM)-client-protocol.c
+	gcc -c $< -o $@
+
+
+$(TARGET): $(SRC) build/$(WM)-client-protocol.h build/$(WM)-client-protocol.o
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) -Ibuild $(SRC) build/$(WM)-client-protocol.o -o $(TARGET) $(shell pkg-config  --cflags --libs wayland-client)
 
 run: $(TARGET)
 	./$(TARGET)
