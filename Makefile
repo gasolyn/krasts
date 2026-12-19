@@ -1,7 +1,9 @@
 CXX = g++
 CXXFLAGS = -std=c++20 -Wall -Wextra -g
 TARGET = build/krasts
-SRC = src/main.cpp
+
+SRC = $(wildcard src/*.cpp)
+HDR = $(wildcard src/*.h)
 
 WM = river-window-management-v1
 
@@ -20,7 +22,7 @@ build/$(WM)-client-protocol.o: build/$(WM)-client-protocol.c
 	gcc -c $< -o $@
 
 
-$(TARGET): $(SRC) build/$(WM)-client-protocol.h build/$(WM)-client-protocol.o
+$(TARGET): $(SRC) $(HDR) build/$(WM)-client-protocol.h build/$(WM)-client-protocol.o
 	mkdir -p build
 	$(CXX) $(CXXFLAGS) -Ibuild $(SRC) build/$(WM)-client-protocol.o -o $(TARGET) $(shell pkg-config  --cflags --libs wayland-client)
 
