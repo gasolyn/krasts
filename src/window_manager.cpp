@@ -1,4 +1,5 @@
 #include "window_manager.h"
+#include "river-window-management-v1-client-protocol.h"
 #include <cstdio>
 #include <cstring>
 #include <stdexcept>
@@ -36,6 +37,30 @@ void WindowManager::handle_global(void* data, wl_registry* registry, uint32_t na
 void WindowManager::handle_global_remove(void*, struct wl_registry*, uint32_t) {
     fprintf(stdout, "Global remove\n");
 }
+
+void WindowManager::handle_wm_unavailable(void* data, struct river_window_manager_v1*) {
+    WindowManager* self = static_cast<WindowManager*>(data);
+    river_window_manager_v1_destroy(self->river);
+    self->river = nullptr;
+}
+
+void WindowManager::handle_wm_finished(void* data, struct river_window_manager_v1*) {
+    WindowManager* self = static_cast<WindowManager*>(data);
+    river_window_manager_v1_destroy(self->river);
+    self->river = nullptr;
+}
+
+const river_window_manager_v1_listener WindowManager::wm_listener{
+    .unavailable = nullptr,
+    .finished = nullptr,
+    .manage_start = nullptr,
+    .render_start = nullptr,
+    .session_locked = nullptr,
+    .session_unlocked = nullptr,
+    .window = nullptr,
+    .output = nullptr,
+    .seat = nullptr,
+};
 
 const wl_registry_listener WindowManager::registry_listener{
     .global = WindowManager::handle_global,
