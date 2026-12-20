@@ -50,6 +50,13 @@ void WindowManager::handle_wm_finished(void* data, struct river_window_manager_v
     self->river = nullptr;
 }
 
+void WindowManager::handle_wm_manage_start(void* data, struct river_window_manager_v1*) {}
+
+void WindowManager::handle_wm_render_start(void* data, struct river_window_manager_v1*) {}
+
+void WindowManager::handle_wm_window(void* data, struct river_window_manager_v1*,
+                                     struct river_window_v1* id) {}
+
 const river_window_manager_v1_listener WindowManager::wm_listener{
     .unavailable = nullptr,
     .finished = nullptr,
