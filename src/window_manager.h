@@ -1,6 +1,8 @@
 #pragma once
 #include "river-window-management-v1-client-protocol.h"
+#include "window.h"
 #include <cstdint>
+#include <list>
 #include <wayland-client-core.h>
 #include <wayland-client-protocol.h>
 
@@ -38,4 +40,6 @@ private:
     State state = State::Running;
     wl_display* display = nullptr;
     river_window_manager_v1* river = nullptr;
+
+    std::list<Window> windows;
 };

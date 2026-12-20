@@ -23,7 +23,10 @@ WindowManager::WindowManager() {
     river_window_manager_v1_add_listener(river, &wm_listener, this);
 }
 
-WindowManager::~WindowManager() { wl_display_disconnect(display); }
+WindowManager::~WindowManager() {
+    windows.clear();
+    wl_display_disconnect(display);
+}
 
 void WindowManager::run() {
     while (state == State::Running && wl_display_dispatch(display) != -1) {
@@ -65,6 +68,12 @@ void WindowManager::handle_wm_finished(void* data, struct river_window_manager_v
 
 void WindowManager::handle_wm_manage_start(void* data, struct river_window_manager_v1*) {
     WindowManager* self = static_cast<WindowManager*>(data);
+    for (Window& w : self->windows) {
+        if (w.is_new()) {
+            w.propose_size(800, 600);
+            w.mark_proposed();
+        }
+    }
     river_window_manager_v1_manage_finish(self->river);
 }
 
@@ -73,9 +82,11 @@ void WindowManager::handle_wm_render_start(void* data, struct river_window_manag
     river_window_manager_v1_render_finish(self->river);
 }
 
-void WindowManager::handle_wm_window(void*, struct river_window_manager_v1*,
-                                     struct river_window_v1*) {
+void WindowManager::handle_wm_window(void* data, struct river_window_manager_v1*,
+                                     struct river_window_v1* id) {
     fprintf(stdout, "Window appeared!\n");
+    WindowManager* self = static_cast<WindowManager*>(data);
+    self->windows.emplace_back(id);
 }
 
 void WindowManager::handle_wm_output(void*, struct river_window_manager_v1*,
