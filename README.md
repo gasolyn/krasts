@@ -18,7 +18,7 @@ River ir Wayland kompozitors, to īpašu padara tas, ka tas atdala logu pārvald
 Iepriekš eksperimentēju ar bezgalīgas plaknes logu pārvaldnieku C valodā, izmantojot River. Sapratu, ka man nepatīk tāda veida logu pārvaldīšana, jo pārsvarā izvietoju vienu logu pa visu ekrānu, tāpēc pametu projektu. Gribēju turpināt eksperimentēt, bet to apgrūtināja nepieciešamība pielāgot visu kodu jaunam pārvaldīšanas veidam. Izmantojot spraudņus, eksperimentēšanai vajadzētu būt vienkāršākai.
 
 ### Pašreizējais stāvoklis
-Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievieno: logu parādīšanās uz ekrāna, pagaidu izkārtojumi pirms spraudņiem, iestatījumi un sesijas stāvoklis, kuru saglabāt failā, lai atgrieztu pēc restarta, spraudņu atbalsts.
+Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievieno: logu parādīšanās uz ekrāna, pagaidu izkārtojumi pirms spraudņiem (vēlāk spraudņu atbalsts), iestatījumi un sesijas stāvoklis, kuru saglabāt failā, lai atgrieztu pēc restarta.
 
 ## Uzstādīšana un palaišana
 1. Būvēt vai instalēt River 0.5 vai jaunāku
@@ -26,7 +26,7 @@ Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievi
     - Vai to instalējot ar pakešu pārvaldnieku savā distribūcijā, piemēram:
         - Arch `sudo pacman -S river`
         - Fedora (44+) `sudo dnf install river`
-2. Instalēt Wayland, gcc, make, git un pkgconf
+2. Instalēt Wayland, gcc, make, git un pkgconf (Fedora: `wayland-devel` un `gcc-c++`)
 3. Klonēt repozitoriju: `git clone https://github.com/gasolyn/krasts.git`
 4. Būvēt programmu:
     ```sh
