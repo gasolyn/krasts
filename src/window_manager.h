@@ -4,6 +4,8 @@
 #include <wayland-client-core.h>
 #include <wayland-client-protocol.h>
 
+enum class State { Running, Unavailable, Finished };
+
 class WindowManager {
 public:
     WindowManager();
@@ -33,6 +35,7 @@ private:
     static const wl_registry_listener registry_listener;
     static const river_window_manager_v1_listener wm_listener;
 
+    State state = State::Running;
     wl_display* display = nullptr;
     river_window_manager_v1* river = nullptr;
 };

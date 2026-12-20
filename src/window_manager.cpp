@@ -20,11 +20,22 @@ WindowManager::WindowManager() {
         wl_display_disconnect(display);
         throw std::runtime_error("River not found!");
     }
+    river_window_manager_v1_add_listener(river, &wm_listener, this);
 }
 
 WindowManager::~WindowManager() { wl_display_disconnect(display); }
 
-void WindowManager::run() {}
+void WindowManager::run() {
+    while (state == State::Running && wl_display_dispatch(display) != -1) {
+    }
+    if (state == State::Unavailable) {
+        throw std::runtime_error("Another Window Manager already running");
+    }
+    // -1 gadījumā state joprojām būtu Running
+    if (state == State::Running) {
+        throw std::runtime_error("Connection lost");
+    }
+}
 
 void WindowManager::handle_global(void* data, wl_registry* registry, uint32_t name,
                                   const char* interface, uint32_t version) {
@@ -41,32 +52,59 @@ void WindowManager::handle_global_remove(void*, struct wl_registry*, uint32_t) {
 void WindowManager::handle_wm_unavailable(void* data, struct river_window_manager_v1*) {
     WindowManager* self = static_cast<WindowManager*>(data);
     river_window_manager_v1_destroy(self->river);
+    self->state = State::Unavailable;
     self->river = nullptr;
 }
 
 void WindowManager::handle_wm_finished(void* data, struct river_window_manager_v1*) {
     WindowManager* self = static_cast<WindowManager*>(data);
     river_window_manager_v1_destroy(self->river);
+    self->state = State::Finished;
     self->river = nullptr;
 }
 
-void WindowManager::handle_wm_manage_start(void* data, struct river_window_manager_v1*) {}
+void WindowManager::handle_wm_manage_start(void* data, struct river_window_manager_v1*) {
+    WindowManager* self = static_cast<WindowManager*>(data);
+    river_window_manager_v1_manage_finish(self->river);
+}
 
-void WindowManager::handle_wm_render_start(void* data, struct river_window_manager_v1*) {}
+void WindowManager::handle_wm_render_start(void* data, struct river_window_manager_v1*) {
+    WindowManager* self = static_cast<WindowManager*>(data);
+    river_window_manager_v1_render_finish(self->river);
+}
 
-void WindowManager::handle_wm_window(void* data, struct river_window_manager_v1*,
-                                     struct river_window_v1* id) {}
+void WindowManager::handle_wm_window(void*, struct river_window_manager_v1*,
+                                     struct river_window_v1*) {
+    fprintf(stdout, "Window appeared!\n");
+}
+
+void WindowManager::handle_wm_output(void*, struct river_window_manager_v1*,
+                                     struct river_output_v1*) {
+    fprintf(stdout, "Output\n");
+}
+
+void WindowManager::handle_wm_seat(void*, struct river_window_manager_v1*, struct river_seat_v1*) {
+    fprintf(stdout, "Seat\n");
+}
+
+void WindowManager::handle_wm_session_locked(void*, struct river_window_manager_v1*) {
+    fprintf(stdout, "Session locked\n");
+}
+
+void WindowManager::handle_wm_session_unlocked(void*, struct river_window_manager_v1*) {
+    fprintf(stdout, "Session unlocked\n");
+}
 
 const river_window_manager_v1_listener WindowManager::wm_listener{
-    .unavailable = nullptr,
-    .finished = nullptr,
-    .manage_start = nullptr,
-    .render_start = nullptr,
-    .session_locked = nullptr,
-    .session_unlocked = nullptr,
-    .window = nullptr,
-    .output = nullptr,
-    .seat = nullptr,
+    .unavailable = WindowManager::handle_wm_unavailable,
+    .finished = WindowManager::handle_wm_finished,
+    .manage_start = WindowManager::handle_wm_manage_start,
+    .render_start = WindowManager::handle_wm_render_start,
+    .session_locked = WindowManager::handle_wm_session_locked,
+    .session_unlocked = WindowManager::handle_wm_session_unlocked,
+    .window = WindowManager::handle_wm_window,
+    .output = WindowManager::handle_wm_output,
+    .seat = WindowManager::handle_wm_seat,
 };
 
 const wl_registry_listener WindowManager::registry_listener{
