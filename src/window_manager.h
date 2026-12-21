@@ -1,5 +1,6 @@
 #pragma once
 #include "river-window-management-v1-client-protocol.h"
+#include "seat.h"
 #include "window.h"
 #include <cstdint>
 #include <list>
@@ -42,4 +43,5 @@ private:
     river_window_manager_v1* river = nullptr;
 
     std::list<Window> windows;
+    std::list<Seat> seats;
 };

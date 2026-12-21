@@ -14,6 +14,8 @@ public:
 
     void propose_size(int width, int height);
 
+    river_window_v1* river_window() const;
+
 private:
     river_window_v1* id;
     bool proposed = false;

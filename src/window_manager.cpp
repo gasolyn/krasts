@@ -24,6 +24,7 @@ WindowManager::WindowManager() {
 }
 
 WindowManager::~WindowManager() {
+    seats.clear();
     windows.clear();
     wl_display_disconnect(display);
 }
@@ -79,6 +80,10 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
         if (w.is_new()) {
             w.propose_size(800, 600);
             w.mark_proposed();
+
+            if (!self->seats.empty()) {
+                self->seats.front().focus(w);
+            }
         }
     }
     river_window_manager_v1_manage_finish(self->river);
@@ -101,8 +106,10 @@ void WindowManager::handle_wm_output(void*, struct river_window_manager_v1*,
     fprintf(stdout, "Output\n");
 }
 
-void WindowManager::handle_wm_seat(void*, struct river_window_manager_v1*, struct river_seat_v1*) {
-    fprintf(stdout, "Seat\n");
+void WindowManager::handle_wm_seat(void* data, struct river_window_manager_v1*,
+                                   struct river_seat_v1* id) {
+    WindowManager* self = static_cast<WindowManager*>(data);
+    self->seats.emplace_back(id);
 }
 
 void WindowManager::handle_wm_session_locked(void*, struct river_window_manager_v1*) {

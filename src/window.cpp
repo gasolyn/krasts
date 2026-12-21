@@ -6,6 +6,8 @@ Window::Window(river_window_v1* wid) : id(wid) {
 }
 Window::~Window() { river_window_v1_destroy(id); }
 
+river_window_v1* Window::river_window() const { return id; }
+
 void Window::propose_size(int width, int height) {
     river_window_v1_propose_dimensions(id, width, height);
 }
