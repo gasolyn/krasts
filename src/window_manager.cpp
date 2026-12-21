@@ -29,9 +29,12 @@ WindowManager::~WindowManager() {
     wl_display_disconnect(display);
 }
 
-void WindowManager::focus_window(Window& w) {
-    if (!seats.empty()) {
-        seats.front().focus(w);
+void WindowManager::request_focus(Window& w) {
+    for (Seat& s : seats) {
+        if (s.has_pending_focus()) {
+            continue;
+        }
+        s.request_focus(w);
     }
 }
 
@@ -78,22 +81,30 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
     bool window_was_closed = false;
     for (auto w = self->windows.begin(); w != self->windows.end();) {
         if (w->is_closed()) {
+            for (Seat& s : self->seats) {
+                s.forget(&*w);
+            }
             w = self->windows.erase(w);
             window_was_closed = true;
         } else {
             w++;
         }
     }
-    if (window_was_closed && !self->windows.empty()) {
-        self->focus_window(self->windows.back());
-    }
     for (Window& w : self->windows) {
         if (w.is_new()) {
             w.propose_size(800, 600);
             w.mark_proposed();
 
-            self->focus_window(w);
+            self->request_focus(w);
         }
+    }
+
+    if (window_was_closed && !self->windows.empty()) {
+        self->request_focus(self->windows.back());
+    }
+
+    for (Seat& s : self->seats) {
+        s.apply_focus();
     }
     river_window_manager_v1_manage_finish(self->river);
 }
