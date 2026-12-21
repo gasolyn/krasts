@@ -18,6 +18,8 @@ public:
     void run();
 
 private:
+    void focus_window(Window& w);
+
     static void handle_global(void*, wl_registry* registry, uint32_t name, const char* interface,
                               uint32_t version);
     static void handle_global_remove(void*, struct wl_registry*, uint32_t);
