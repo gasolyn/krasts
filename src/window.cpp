@@ -1,16 +1,28 @@
 #include "window.h"
 #include "river-window-management-v1-client-protocol.h"
 
-Window::Window(river_window_v1* wid) : id(wid) {
+Window::Window(river_window_v1* wid) : id(wid), node(river_window_v1_get_node(id)) {
     river_window_v1_add_listener(id, &window_listener, this);
 }
-Window::~Window() { river_window_v1_destroy(id); }
+Window::~Window() {
+    river_node_v1_destroy(node);
+    river_window_v1_destroy(id);
+}
 
 river_window_v1* Window::river_window() const { return id; }
 
 void Window::propose_size(int width, int height) {
     river_window_v1_propose_dimensions(id, width, height);
 }
+
+void Window::set_position(int nx, int ny) {
+    x = nx;
+    y = ny;
+}
+
+void Window::apply_position() { river_node_v1_set_position(node, x, y); }
+
+void Window::place_top() { river_node_v1_place_top(node); }
 
 bool Window::is_closed() const { return closed; }
 bool Window::is_new() const { return !proposed; }

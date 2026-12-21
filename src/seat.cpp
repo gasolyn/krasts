@@ -1,5 +1,6 @@
 #include "seat.h"
 #include "river-window-management-v1-client-protocol.h"
+#include "window.h"
 
 Seat::Seat(river_seat_v1* sid) : id(sid) { river_seat_v1_add_listener(id, &seat_listener, this); }
 Seat::~Seat() { river_seat_v1_destroy(id); }
@@ -12,11 +13,14 @@ void Seat::forget(Window* w) {
     }
 }
 
-void Seat::apply_focus() {
+Window* Seat::apply_focus() {
     if (pending_focus != nullptr) {
+        Window* w = pending_focus;
         focus(*pending_focus);
         pending_focus = nullptr;
+        return w;
     }
+    return nullptr;
 }
 
 bool Seat::has_pending_focus() const { return pending_focus != nullptr; }

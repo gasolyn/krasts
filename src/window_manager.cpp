@@ -76,6 +76,16 @@ void WindowManager::handle_wm_finished(void* data, struct river_window_manager_v
     self->river = nullptr;
 }
 
+// Pagaidu funkcija, focus testam
+int offset_i = 0;
+int offset() {
+    if (offset_i >= 10) {
+        offset_i = 0;
+    }
+    offset_i++;
+    return (offset_i - 1) * 50;
+}
+
 void WindowManager::handle_wm_manage_start(void* data, struct river_window_manager_v1*) {
     WindowManager* self = static_cast<WindowManager*>(data);
     bool window_was_closed = false;
@@ -93,6 +103,7 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
     for (Window& w : self->windows) {
         if (w.is_new()) {
             w.propose_size(800, 600);
+            w.set_position(offset(), 0);
             w.mark_proposed();
 
             self->request_focus(w);
@@ -104,13 +115,29 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
     }
 
     for (Seat& s : self->seats) {
-        s.apply_focus();
+        Window* window = s.apply_focus();
+        if (window == nullptr) {
+            continue;
+        }
+
+        for (auto it = self->windows.begin(); it != self->windows.end(); it++) {
+            if (&*it == window) {
+                self->windows.splice(self->windows.end(), self->windows, it);
+                break;
+            }
+        }
     }
     river_window_manager_v1_manage_finish(self->river);
 }
 
 void WindowManager::handle_wm_render_start(void* data, struct river_window_manager_v1*) {
     WindowManager* self = static_cast<WindowManager*>(data);
+
+    for (Window& w : self->windows) {
+        w.apply_position();
+        w.place_top();
+    }
+
     river_window_manager_v1_render_finish(self->river);
 }
 

@@ -9,7 +9,7 @@ public:
 
     void request_focus(Window& w);
     void forget(Window* w);
-    void apply_focus();
+    Window* apply_focus();
     bool has_pending_focus() const;
 
 private:

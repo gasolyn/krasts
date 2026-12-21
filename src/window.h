@@ -13,14 +13,20 @@ public:
     void mark_proposed();
 
     void propose_size(int width, int height);
+    void place_top();
+    void set_position(int x, int y);
+    void apply_position();
 
     river_window_v1* river_window() const;
 
 private:
     river_window_v1* id;
+    river_node_v1* node;
     bool proposed = false;
     bool closed = false;
 
+    int x = 0;
+    int y = 0;
     int width = 0;
     int height = 0;
 
