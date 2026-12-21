@@ -68,6 +68,13 @@ void WindowManager::handle_wm_finished(void* data, struct river_window_manager_v
 
 void WindowManager::handle_wm_manage_start(void* data, struct river_window_manager_v1*) {
     WindowManager* self = static_cast<WindowManager*>(data);
+    for (auto w = self->windows.begin(); w != self->windows.end();) {
+        if (w->is_closed()) {
+            w = self->windows.erase(w);
+        } else {
+            w++;
+        }
+    }
     for (Window& w : self->windows) {
         if (w.is_new()) {
             w.propose_size(800, 600);
