@@ -39,5 +39,6 @@ Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievi
 ## MI izmantošana
 - Lielā daļā vecā projekta radīšanā izmantoju MI. Šī projekta nolūkos tā kodu apskatīju, izmantojot MI, lai pārliecinātos, ka varu ņemt piemērus no vecā koda.
 - Dokumentācijas gramatikas labojumi, angļu valodas IT terminu tulkojums latviešu valodā.
-- Dažu C++ konceptu paskaidrošana (destruktori, C bibliotēku izmantošana C++ kodā)
-- Protokolu 'new' argumenta nomainīšana, jo tas ir atslēgvards C++ (sed komanda: `sed -i 's/<arg name="new" /<arg name="new_mods" /' protocols/river-xkb-bindings-v1.xml`)
+- Dažu C++ konceptu paskaidrošana (destruktori, C bibliotēku izmantošana C++ kodā).
+- Protokolu 'new' argumenta nomainīšana, jo tas ir atslēgvards C++ (sed komanda: `sed -i 's/<arg name="new" /<arg name="new_mods" /' protocols/river-xkb-bindings-v1.xml`).
+- Jaunu procesu pareiza startēšana, lai nerastos <defunct> procesi.
