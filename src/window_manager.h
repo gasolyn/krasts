@@ -1,5 +1,6 @@
 #pragma once
 #include "river-window-management-v1-client-protocol.h"
+#include "river-xkb-bindings-v1-client-protocol.h"
 #include "seat.h"
 #include "window.h"
 #include <cstdint>
@@ -43,6 +44,7 @@ private:
     State state = State::Running;
     wl_display* display = nullptr;
     river_window_manager_v1* river = nullptr;
+    river_xkb_bindings_v1* xkb = nullptr;
 
     std::list<Window> windows;
     std::list<Seat> seats;

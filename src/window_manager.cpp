@@ -1,5 +1,6 @@
 #include "window_manager.h"
 #include "river-window-management-v1-client-protocol.h"
+#include "river-xkb-bindings-v1-client-protocol.h"
 #include <cstdio>
 #include <cstring>
 #include <stdexcept>
@@ -18,7 +19,11 @@ WindowManager::WindowManager() {
     wl_display_roundtrip(display);
     if (river == nullptr) {
         wl_display_disconnect(display);
-        throw std::runtime_error("River not found!");
+        throw std::runtime_error("River not found");
+    }
+    if (xkb == nullptr) {
+        wl_display_disconnect(display);
+        throw std::runtime_error("xkb-bindings not found");
     }
     river_window_manager_v1_add_listener(river, &wm_listener, this);
 }
@@ -56,6 +61,9 @@ void WindowManager::handle_global(void* data, wl_registry* registry, uint32_t na
     if (strcmp(interface, river_window_manager_v1_interface.name) == 0 && version >= 4) {
         self->river = static_cast<river_window_manager_v1*>(
             wl_registry_bind(registry, name, &river_window_manager_v1_interface, 4));
+    } else if (strcmp(interface, river_xkb_bindings_v1_interface.name) == 0 && version >= 3) {
+        self->xkb = static_cast<river_xkb_bindings_v1*>(
+            wl_registry_bind(registry, name, &river_xkb_bindings_v1_interface, 3));
     }
 }
 void WindowManager::handle_global_remove(void*, struct wl_registry*, uint32_t) {
