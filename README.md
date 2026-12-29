@@ -41,4 +41,4 @@ Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievi
 - Dokumentācijas gramatikas labojumi, angļu valodas IT terminu tulkojums latviešu valodā.
 - Dažu C++ konceptu paskaidrošana (destruktori, C bibliotēku izmantošana C++ kodā).
 - Protokolu 'new' argumenta nomainīšana, jo tas ir atslēgvards C++ (sed komanda: `sed -i 's/<arg name="new" /<arg name="new_mods" /' protocols/river-xkb-bindings-v1.xml`).
-- Jaunu procesu pareiza startēšana, lai nerastos <defunct> procesi.
+- Jaunu procesu pareiza startēšana, lai nerastos "defunct" procesi.
