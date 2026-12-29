@@ -186,13 +186,10 @@ void WindowManager::handle_wm_output(void*, struct river_window_manager_v1*,
 void WindowManager::handle_wm_seat(void* data, struct river_window_manager_v1*,
                                    struct river_seat_v1* id) {
     WindowManager* self = static_cast<WindowManager*>(data);
+    const int mod = RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1;
     self->seats.emplace_back(id);
-    self->seats.back().add_binding(self->xkb, XKB_KEY_q,
-                                   RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1,
-                                   Action::Quit);
-    self->seats.back().add_binding(self->xkb, XKB_KEY_c,
-                                   RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1,
-                                   Action::Close);
+    self->seats.back().add_binding(self->xkb, XKB_KEY_q, mod, Action::Quit);
+    self->seats.back().add_binding(self->xkb, XKB_KEY_c, mod, Action::Close);
 }
 
 void WindowManager::handle_wm_session_locked(void*, struct river_window_manager_v1*) {
