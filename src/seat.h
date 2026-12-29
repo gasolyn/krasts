@@ -16,7 +16,8 @@ public:
 
     Window* get_focused();
 
-    void add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers, Action act);
+    void add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers, Action act,
+                     std::string arg = "");
 
     std::list<Binding>& get_bindings();
 

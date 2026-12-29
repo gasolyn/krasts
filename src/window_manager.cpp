@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstring>
 #include <stdexcept>
+#include <unistd.h>
 #include <wayland-client-core.h>
 #include <wayland-client-protocol.h>
 
@@ -139,6 +140,10 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
                     }
                     break;
                 case Action::Spawn:
+                    if (!b.get_argument().empty() && fork() == 0) {
+                        execlp("sh", "sh", "-c", b.get_argument().c_str(), nullptr);
+                        _exit(1);
+                    }
                     break;
                 }
                 b.clear_pressed();
@@ -190,6 +195,7 @@ void WindowManager::handle_wm_seat(void* data, struct river_window_manager_v1*,
     self->seats.emplace_back(id);
     self->seats.back().add_binding(self->xkb, XKB_KEY_q, mod, Action::Quit);
     self->seats.back().add_binding(self->xkb, XKB_KEY_c, mod, Action::Close);
+    self->seats.back().add_binding(self->xkb, XKB_KEY_Return, mod, Action::Spawn, "foot");
 }
 
 void WindowManager::handle_wm_session_locked(void*, struct river_window_manager_v1*) {
