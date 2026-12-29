@@ -1,4 +1,5 @@
 #include "window_manager.h"
+#include "binding.h"
 #include "river-window-management-v1-client-protocol.h"
 #include "river-xkb-bindings-v1-client-protocol.h"
 #include "xkbcommon/xkbcommon-keysyms.h"
@@ -128,7 +129,15 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
             if (b.wants_enable()) {
                 b.enable();
             } else if (b.is_pressed()) {
-                fprintf(stdout, "Press\n");
+                switch (b.get_action()) {
+                case Action::Quit:
+                    river_window_manager_v1_stop(self->river);
+                    break;
+                case Action::Close:
+                    break;
+                case Action::Spawn:
+                    break;
+                }
                 b.clear_pressed();
             }
         }
@@ -176,7 +185,8 @@ void WindowManager::handle_wm_seat(void* data, struct river_window_manager_v1*,
     WindowManager* self = static_cast<WindowManager*>(data);
     self->seats.emplace_back(id);
     self->seats.back().add_binding(self->xkb, XKB_KEY_q,
-                                   RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1);
+                                   RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1,
+                                   Action::Quit);
 }
 
 void WindowManager::handle_wm_session_locked(void*, struct river_window_manager_v1*) {

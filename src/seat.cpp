@@ -28,8 +28,9 @@ Window* Seat::apply_focus() {
     return nullptr;
 }
 
-void Seat::add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers) {
-    bindings.emplace_back(xkb, this->id, keysym, modifiers);
+void Seat::add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers,
+                       Action act) {
+    bindings.emplace_back(xkb, this->id, keysym, modifiers, act);
 }
 
 std::list<Binding>& Seat::get_bindings() { return bindings; }
