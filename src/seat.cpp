@@ -3,7 +3,10 @@
 #include "window.h"
 
 Seat::Seat(river_seat_v1* sid) : id(sid) { river_seat_v1_add_listener(id, &seat_listener, this); }
-Seat::~Seat() { river_seat_v1_destroy(id); }
+Seat::~Seat() {
+    bindings.clear();
+    river_seat_v1_destroy(id);
+}
 
 void Seat::request_focus(Window& w) { pending_focus = &w; }
 

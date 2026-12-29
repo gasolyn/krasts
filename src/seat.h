@@ -1,6 +1,8 @@
 #pragma once
+#include "binding.h"
 #include "river-window-management-v1-client-protocol.h"
 #include "window.h"
+#include <list>
 class Seat {
 public:
     Seat(river_seat_v1* id);
@@ -33,4 +35,6 @@ private:
     static void handle_seat_pointer_position(void*, struct river_seat_v1*, int32_t, int32_t);
 
     static const river_seat_v1_listener seat_listener;
+
+    std::list<Binding> bindings;
 };
