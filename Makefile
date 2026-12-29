@@ -6,25 +6,26 @@ SRC = $(wildcard src/*.cpp)
 HDR = $(wildcard src/*.h)
 
 WM = river-window-management-v1
+BIND = river-xkb-bindings-v1
 
 .PHONY: all run clean rebuild help
 all: $(TARGET)
 
-build/$(WM)-client-protocol.h: protocols/$(WM).xml
+build/%-client-protocol.h: protocols/%.xml
 	mkdir -p build
 	wayland-scanner client-header $< $@
 
-build/$(WM)-client-protocol.c: protocols/$(WM).xml
+build/%-client-protocol.c: protocols/%.xml
 	mkdir -p build
 	wayland-scanner private-code $< $@
 
-build/$(WM)-client-protocol.o: build/$(WM)-client-protocol.c
+build/%-client-protocol.o: build/%-client-protocol.c
 	gcc -c $< -o $@
 
 
-$(TARGET): $(SRC) $(HDR) build/$(WM)-client-protocol.h build/$(WM)-client-protocol.o
+$(TARGET): $(SRC) $(HDR) build/$(WM)-client-protocol.h build/$(WM)-client-protocol.o build/$(BIND)-client-protocol.h build/$(BIND)-client-protocol.o
 	mkdir -p build
-	$(CXX) $(CXXFLAGS) -Ibuild $(SRC) build/$(WM)-client-protocol.o -o $(TARGET) $(shell pkg-config  --cflags --libs wayland-client)
+	$(CXX) $(CXXFLAGS) -Ibuild $(SRC) build/$(WM)-client-protocol.o  build/$(BIND)-client-protocol.o -o $(TARGET) $(shell pkg-config  --cflags --libs wayland-client)
 
 run: $(TARGET)
 	river -c ./$(TARGET)
