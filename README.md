@@ -18,7 +18,7 @@ River ir Wayland kompozitors, to īpašu padara tas, ka tas atdala logu pārvald
 Iepriekš eksperimentēju ar bezgalīgas plaknes logu pārvaldnieku C valodā, izmantojot River. Sapratu, ka man nepatīk tāda veida logu pārvaldīšana, jo pārsvarā izvietoju vienu logu pa visu ekrānu, tāpēc pametu projektu. Gribēju turpināt eksperimentēt, bet to apgrūtināja nepieciešamība pielāgot visu kodu jaunam pārvaldīšanas veidam. Izmantojot spraudņus, eksperimentēšanai vajadzētu būt vienkāršākai.
 
 ### Pašreizējais stāvoklis
-Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievieno: logu parādīšanās uz ekrāna, pagaidu izkārtojumi pirms spraudņiem (vēlāk spraudņu atbalsts), iestatījumi un sesijas stāvoklis, kuru saglabāt failā, lai atgrieztu pēc restarta.
+Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Logi parādās uz ekrāna, pagaidām ar tastatūru var atvērt tikai "foot" termināli. Vēl jāpievieno: pagaidu izkārtojumi pirms spraudņiem (vēlāk spraudņu atbalsts), iestatījumi un sesijas stāvoklis, kuru saglabāt failā, lai atgrieztu pēc restarta.
 
 ## Uzstādīšana un palaišana
 1. Būvēt vai instalēt River 0.5 vai jaunāku
@@ -26,7 +26,8 @@ Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievi
     - Vai to instalējot ar pakešu pārvaldnieku savā distribūcijā, piemēram:
         - Arch `sudo pacman -S river`
         - Fedora (44+) `sudo dnf install river`
-2. Instalēt Wayland, gcc, make, git un pkgconf (Fedora: `wayland-devel` un `gcc-c++`)
+2. Instalēt Wayland, gcc, make, git un pkgconf (Fedora: `wayland-devel` un `gcc-c++`, un `libxkbcommon-devel` atkarībām)
+    Pagaidām vajadzīgs arī foot terminālis
 3. Klonēt repozitoriju: `git clone https://github.com/gasolyn/krasts.git`
 4. Būvēt programmu:
     ```sh
@@ -34,7 +35,12 @@ Programma pieslēdzas River, izvada kļūdu, ja River nav atrasts. Vēl jāpievi
     make
     make run
     ```
-    (ar make run komandu River atvērsies atsevišķā logā, pagaidām tur nekas nav redzams. Ja termināļa izvadē redzams `Connected to River!`, programma darbojas)
+    (ar make run komandu River atvērsies atsevišķā logā. Ja termināļa izvadē redzams `Connected to River!`, programma darbojas)
+Pagaidām darbojas tikai šādas pogas:
+    - Ctrl+Alt+Enter - atver "foot" termināli;
+    - Ctrl+Alt+C - aizver logu;
+    - Ctrl+Alt+Q - aizver programmu, paliek tikai River
+Izmantoju Ctrl+Alt kombināciju, jo, ja izmantotu Super, tas konflikētu ar WM, kurā testēju River atsevišķā logā.
 
 ## MI izmantošana
 - Lielā daļā vecā projekta radīšanā izmantoju MI. Šī projekta nolūkos tā kodu apskatīju, izmantojot MI, lai pārliecinātos, ka varu ņemt piemērus no vecā koda.
