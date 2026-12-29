@@ -134,6 +134,9 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
                     river_window_manager_v1_stop(self->river);
                     break;
                 case Action::Close:
+                    if (s.get_focused()) {
+                        river_window_v1_close(s.get_focused()->river_window());
+                    }
                     break;
                 case Action::Spawn:
                     break;
@@ -187,6 +190,9 @@ void WindowManager::handle_wm_seat(void* data, struct river_window_manager_v1*,
     self->seats.back().add_binding(self->xkb, XKB_KEY_q,
                                    RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1,
                                    Action::Quit);
+    self->seats.back().add_binding(self->xkb, XKB_KEY_c,
+                                   RIVER_SEAT_V1_MODIFIERS_CTRL | RIVER_SEAT_V1_MODIFIERS_MOD1,
+                                   Action::Close);
 }
 
 void WindowManager::handle_wm_session_locked(void*, struct river_window_manager_v1*) {

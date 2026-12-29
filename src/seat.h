@@ -14,6 +14,8 @@ public:
     Window* apply_focus();
     bool has_pending_focus() const;
 
+    Window* get_focused();
+
     void add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers, Action act);
 
     std::list<Binding>& get_bindings();
@@ -23,6 +25,7 @@ private:
     bool removed = false;
 
     Window* pending_focus = nullptr;
+    Window* focused = nullptr;
 
     void focus(Window& w);
 

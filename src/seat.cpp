@@ -16,6 +16,9 @@ void Seat::forget(Window* w) {
     if (pending_focus == w) {
         pending_focus = nullptr;
     }
+    if (focused == w) {
+        focused = nullptr;
+    }
 }
 
 Window* Seat::apply_focus() {
@@ -28,6 +31,8 @@ Window* Seat::apply_focus() {
     return nullptr;
 }
 
+Window* Seat::get_focused() { return focused; }
+
 void Seat::add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers,
                        Action act) {
     bindings.emplace_back(xkb, this->id, keysym, modifiers, act);
@@ -37,7 +42,10 @@ std::list<Binding>& Seat::get_bindings() { return bindings; }
 
 bool Seat::has_pending_focus() const { return pending_focus != nullptr; }
 
-void Seat::focus(Window& w) { river_seat_v1_focus_window(id, w.river_window()); }
+void Seat::focus(Window& w) {
+    river_seat_v1_focus_window(id, w.river_window());
+    focused = &w;
+}
 
 void Seat::handle_seat_removed(void* data, struct river_seat_v1*) {
     Seat* self = static_cast<Seat*>(data);
