@@ -2,11 +2,11 @@
 #include "binding.h"
 #include "river-window-management-v1-client-protocol.h"
 #include "river-xkb-bindings-v1-client-protocol.h"
+#include "spawn.h"
 #include "xkbcommon/xkbcommon-keysyms.h"
 #include <cstdio>
 #include <cstring>
 #include <stdexcept>
-#include <unistd.h>
 #include <wayland-client-core.h>
 #include <wayland-client-protocol.h>
 
@@ -140,9 +140,8 @@ void WindowManager::handle_wm_manage_start(void* data, struct river_window_manag
                     }
                     break;
                 case Action::Spawn:
-                    if (!b.get_argument().empty() && fork() == 0) {
-                        execlp("sh", "sh", "-c", b.get_argument().c_str(), nullptr);
-                        _exit(1);
+                    if (!b.get_argument().empty()) {
+                        spawn(b.get_argument());
                     }
                     break;
                 }
