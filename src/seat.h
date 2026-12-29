@@ -14,6 +14,10 @@ public:
     Window* apply_focus();
     bool has_pending_focus() const;
 
+    void add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers);
+
+    std::list<Binding>& get_bindings();
+
 private:
     river_seat_v1* id;
     bool removed = false;

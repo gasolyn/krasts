@@ -1,5 +1,7 @@
 #include "seat.h"
+#include "binding.h"
 #include "river-window-management-v1-client-protocol.h"
+#include "river-xkb-bindings-v1-client-protocol.h"
 #include "window.h"
 
 Seat::Seat(river_seat_v1* sid) : id(sid) { river_seat_v1_add_listener(id, &seat_listener, this); }
@@ -25,6 +27,12 @@ Window* Seat::apply_focus() {
     }
     return nullptr;
 }
+
+void Seat::add_binding(river_xkb_bindings_v1* xkb, uint32_t keysym, uint32_t modifiers) {
+    bindings.emplace_back(xkb, this->id, keysym, modifiers);
+}
+
+std::list<Binding>& Seat::get_bindings() { return bindings; }
 
 bool Seat::has_pending_focus() const { return pending_focus != nullptr; }
 
